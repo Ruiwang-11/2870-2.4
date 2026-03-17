@@ -1,0 +1,28 @@
+// TM for L = {$xw | |w|=x}
+digraph TuringMachine {
+	rankdir=LR size=10
+	node [shape=circle]
+	start [label="" shape=point]
+	q_acc [label=q_accept shape=doublecircle]
+	start -> q0
+	q0 -> q1 [label="$ → $, R"]
+	q1 -> q1 [label="0-9 → R"]
+	q1 -> q2 [label="#, X, _ → L"]
+	q2 -> q3 [label="1 → 0, R"]
+	q2 -> q3 [label="2 → 1, R"]
+	q2 -> q3 [label="3 → 2, R"]
+	q2 -> q3 [label="4 → 3, R"]
+	q2 -> q3 [label="5 → 4, R"]
+	q2 -> q3 [label="6 → 5, R"]
+	q2 -> q3 [label="7 → 6, R"]
+	q2 -> q3 [label="8 → 7, R"]
+	q2 -> q3 [label="9 → 8, R"]
+	q2 -> q2 [label="0 → 9, L"]
+	q2 -> q5 [label="$ → $, R"]
+	q3 -> q3 [label="0-9, X → R"]
+	q3 -> q4 [label="# → X, L"]
+	q4 -> q4 [label="0-9, X, # → L"]
+	q4 -> q1 [label="$ → $, R"]
+	q5 -> q5 [label="0, 9, X → R"]
+	q5 -> q_acc [label="_ → _, R"]
+}
